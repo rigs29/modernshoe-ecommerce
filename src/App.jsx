@@ -31,12 +31,7 @@ const AppContent = () => {
     );
   }
 
-  // If not authenticated, show auth page (except for product detail page - allow viewing)
-  if (!isAuthenticated && !isProductPage) {
-    return <Auth />;
-  }
-
-  // Show product detail page
+  // Show product detail page (accessible without login)
   if (isProductPage) {
     return (
       <>
@@ -47,8 +42,11 @@ const AppContent = () => {
     );
   }
 
-  // Show profile page if on /profile route
+  // Show profile page if on /profile route (requires authentication)
   if (path === '/profile') {
+    if (!isAuthenticated) {
+      return <Auth />;
+    }
     return (
       <>
         <Header />
@@ -58,8 +56,11 @@ const AppContent = () => {
     );
   }
 
-  // Show cart page if on /cart route
+  // Show cart page if on /cart route (requires authentication)
   if (path === '/cart') {
+    if (!isAuthenticated) {
+      return <Auth />;
+    }
     return (
       <>
         <Header />
@@ -69,8 +70,11 @@ const AppContent = () => {
     );
   }
 
-  // Show checkout page if on /checkout route
+  // Show checkout page if on /checkout route (requires authentication)
   if (path === '/checkout') {
+    if (!isAuthenticated) {
+      return <Auth />;
+    }
     return (
       <>
         <Header />
@@ -80,7 +84,7 @@ const AppContent = () => {
     );
   }
 
-  // Default: show main store
+  // Default: show main store (accessible without login)
   return (
     <div>
       <Header />
